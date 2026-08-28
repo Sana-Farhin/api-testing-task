@@ -170,9 +170,6 @@ This keeps test cases readable and makes future changes to HTTP configuration ea
 
 The base URL, API key and collection are configurable through environment variables. Secrets are therefore kept out of source control.
 
-### Explicit findings
-
-Tests do not silently turn unexpected behaviour into assumptions. Where the exploratory test found unusual behaviour, the automation documents it and the report explains the risk.
 
 ### Cleanup
 
@@ -186,33 +183,7 @@ The invalid DELETE behaviour is currently asserted because it was observed durin
 
 The persistent CRUD test requires a working authenticated ReqRes project/collection. It is intentionally separate from the legacy endpoint tests.
 
-## 11. What I would add for a production service
-
-- OpenAPI contract/schema validation
-- More boundary-value and malformed-payload tests
-- Authentication and authorisation coverage
-- CI/CD execution
-- Contract testing
-- Retry handling for appropriate transient failures
-- HTML/JUnit test reporting
-- Performance/load testing
-- Environment-specific test data
-- Monitoring and API health checks
-
-## 12. Suggested team testing approach
-
-I would combine:
-
-1. **Bug bash** — testers, developers and product representatives explore the API against a shared checklist.
-2. **Mobbing session** — one person drives the API tooling while the team proposes scenarios and edge cases.
-3. **Test-case review** — agree expected behaviour and status codes before implementation.
-4. **Automated regression** — promote stable, high-value scenarios into the pytest suite and run them in CI/CD.
-
-## 13. Security
-
-Never commit API keys, passwords or tokens. Use environment variables or a CI/CD secret store. See `SECURITY_NOTES.md` for the repository-specific guidance.
-
-## 14. Run in GitHub Codespaces
+## 11. Run in GitHub Codespaces
 
 This repository includes `.devcontainer/devcontainer.json`, so it can be opened as a reproducible Python development environment in GitHub Codespaces.
 
@@ -232,7 +203,7 @@ export REQRES_API_KEY="YOUR_API_KEY"
 pytest -v
 ```
 
-## 15. GitHub Actions
+## 12. GitHub Actions
 
 The repository includes `.github/workflows/api-tests.yml`.
 
@@ -242,7 +213,7 @@ GitHub: **Repository → Settings → Secrets and variables → Actions → New 
 
 Do not put the API key directly in the workflow file.
 
-## 16. Run in Replit
+## 13. Run in Replit
 
 Replit can import a GitHub repository or a ZIP archive. After importing, add `REQRES_API_KEY` as a Secret/environment variable and run:
 
@@ -251,7 +222,7 @@ pip install -r requirements.txt
 pytest -v
 ```
 
-## 17. Run locally on macOS/Linux
+## 14. Run locally on macOS/Linux
 
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
